@@ -88,7 +88,15 @@ class WaveformView(context: Context) : View(context) {
             }
             paint.color=0xffa4c1cb.toInt();canvas.drawText(if(p.low.size==2)if(ch==0)"L · Left" else "R · Right" else "CH ${ch+1}",8f,center-lane*.3f,paint)
         }
-        playSeconds?.let {val x=((it-viewFrom)/viewSeconds*width).toFloat();paint.color=0xffffc777.toInt();canvas.drawLine(x,0f,x,height.toFloat(),paint)}
+        playSeconds?.let {
+            val x=((it-viewFrom)/viewSeconds*width).toFloat()
+            val density=resources.displayMetrics.density
+            paint.strokeWidth=density
+            paint.color=-0x1 // white
+            canvas.drawLine(x-density,0f,x-density,height.toFloat(),paint)
+            canvas.drawLine(x+density,0f,x+density,height.toFloat(),paint)
+            paint.strokeWidth=1f
+        }
     }
     override fun onTouchEvent(event:MotionEvent):Boolean {
         if(!interactionEnabled){touch.cancel();parent.requestDisallowInterceptTouchEvent(false);return false}
@@ -104,7 +112,17 @@ class WaveformView(context: Context) : View(context) {
                 if(panMode){val next=viewport().pan((panX-event.x)/max(1,width)*viewSeconds);panX=event.x;onZoom?.invoke(next.start(),next.seconds())}
                 else touch.move(event.x.toDouble(),time,slop)
             }
-            MotionEvent.ACTION_UP->{val range=touch.up(time);if(!panMode&&range!=null)onSelection?.invoke(range.from(),range.to());performClick();parent.requestDisallowInterceptTouchEvent(false)}
+            MotionEvent.ACTION_UP->{
+                val range=touch.up(time)
+                if(!panMode&&range!=null){
+                    if(range.from()==range.to()){
+                        playSeconds=range.from()
+                    }
+                    onSelection?.invoke(range.from(),range.to())
+                }
+                performClick()
+                parent.requestDisallowInterceptTouchEvent(false)
+            }
             MotionEvent.ACTION_CANCEL->{touch.cancel();parent.requestDisallowInterceptTouchEvent(false)}
         }
         invalidate();return true

@@ -61,6 +61,7 @@ class InfiniWaveActivity : Activity() {
     private var selected:String?=null
     private var from=0.0
     private var to=0.0
+    private var cursorSeconds:Double?=null
     private var viewFrom=0.0
     private var viewSeconds=5.0
     private var clipboard:AudioBuffer?=null
@@ -96,6 +97,7 @@ class InfiniWaveActivity : Activity() {
         pickerPending=state?.getBoolean("pickerPending")?:false
         directory=state?.getString("directory")?.let(Uri::parse)
         selected=state?.getString("selected");from=state?.getDouble("from")?:0.0;to=state?.getDouble("to")?:0.0
+        cursorSeconds=state?.takeIf{it.containsKey("cursorSeconds")}?.getDouble("cursorSeconds")
         fun incoming(){state?.takeIf{it.containsKey("viewFrom")}?.let{saved->runCatching{showView(TimelineViewport(saved.getDouble("viewFrom"),saved.getDouble("viewSeconds",5.0)))}};if(intent?.action==Intent.ACTION_VIEW&&intent.data!=null)receiveIncoming(intent)else refresh()}
         if(recovery.isFile){job("Restoring workspace",{
             val p=recovery.inputStream().buffered().use(ProjectFile::read);preparePeaks(p);p
@@ -105,7 +107,9 @@ class InfiniWaveActivity : Activity() {
     override fun onSaveInstanceState(out:Bundle){
         out.putBoolean("panMode",panMode);out.putDouble("viewFrom",viewFrom);out.putDouble("viewSeconds",viewSeconds)
         out.putString("pendingFile",pendingFile?.path);out.putBoolean("savePending",savePending);out.putBoolean("pickerPending",pickerPending)
-        out.putString("directory",directory?.toString());out.putString("selected",selected);out.putDouble("from",from);out.putDouble("to",to);super.onSaveInstanceState(out)
+        out.putString("directory",directory?.toString());out.putString("selected",selected);out.putDouble("from",from);out.putDouble("to",to)
+        cursorSeconds?.let{out.putDouble("cursorSeconds",it)}
+        super.onSaveInstanceState(out)
     }
     override fun onNewIntent(incoming:Intent){super.onNewIntent(incoming);setIntent(incoming);if(!busy&&!savePending)receiveIncoming(incoming)}
     private fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
@@ -205,7 +209,12 @@ class InfiniWaveActivity : Activity() {
             rows.addView(TextView(this).apply{text="%.2fs start  ·  %.2fs audio  ·  %.1f dB  ·  %s".format(track.offset().toDouble()/WaveProject.RATE,track.audio().seconds(),20*log10(max(.00001,track.gain())),if(track.route()<0)"pan %.2f".format(track.pan()) else "output ${track.route()+1}");setTextColor(0xff8fadb9.toInt());textSize=12f})
             val wave=WaveformView(this).apply{
                 this.track=track;peaks=peakCache[track.audio()];trackSelected=track.id()==this@InfiniWaveActivity.selected
-                onSelection={a,b->if(!busy&&!playing){this@InfiniWaveActivity.selected=track.id();from=a;to=b;refreshWaves();toolSheet?.refresh()}}
+                onSelection={a,b->if(!busy&&!playing){
+                    this@InfiniWaveActivity.selected=track.id()
+                    from=a;to=b
+                    cursorSeconds=if(a==b) a else null
+                    refreshWaves();toolSheet?.refresh()
+                }}
                 onZoom={start,span->viewFrom=start;viewSeconds=span;refreshWaves()}
                 panMode=this@InfiniWaveActivity.panMode;interactionEnabled=canAct()
                 contentDescription="${track.name()} waveform, ${track.audio().channels()} channels. Drag to select a time range."
@@ -224,7 +233,7 @@ class InfiniWaveActivity : Activity() {
             panMode->"Drag to pan • Pinch to zoom\nView %.2f–%.2f s".format(viewFrom,viewFrom+viewSeconds)
             else->"Editing only ${t.name().take(24)}\nDrag to select • Cursor %.3f s".format(from)
         }
-        val live=playback?.takeIf{it.active};val playTime=live?.let{(it.mixer.startFrame()+it.frame).toDouble()/WaveProject.RATE}
+        val live=playback?.takeIf{it.active};val playTime=live?.let{(it.mixer.startFrame()+it.frame).toDouble()/WaveProject.RATE} ?: (if(to<=from) cursorSeconds else null)
         waves.forEach{it.viewFrom=viewFrom;it.viewSeconds=viewSeconds;it.selectionFrom=from;it.selectionTo=to;it.trackSelected=it.track.id()==selected;it.playSeconds=playTime;it.invalidate()}
         updateControls()
     }
