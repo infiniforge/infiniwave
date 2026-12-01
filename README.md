@@ -38,9 +38,10 @@ profile to audio. The selection bar also offers Render to audio for profiles,
 followed by the ordinary Delete selection control. Profiles remain undoable. Projects preserve both parameters and render caches. SF2 banks can supply
 original samples or pitched/looped/enveloped sample waveforms; banks are not bundled.
 
-Import/export use libinfiniselect, with optional InfiniFolder integration and
-Android SAF fallback. Portable audio decoding comes from libinfinisound; generation
-comes from the new reusable [libinfinisynth](https://github.com/infiniforge/libinfinisynth).
+Import/export use libinfiniselect, with optional InfiniFolder integration. When
+Folder is unavailable, the library may use Android SAF internally as a fallback.
+Portable audio decoding comes from libinfinisound; generation comes from the new
+reusable [libinfinisynth](https://github.com/infiniforge/libinfinisynth).
 Inputs are read-only; edits, backups and exports are separate app-owned data.
 
 This is a first editor implementation. Recording, plugin effects, automation lanes,

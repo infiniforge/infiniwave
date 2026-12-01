@@ -9,7 +9,7 @@ work; its direction is documented in docs/APPLICATION.md.
 - Build this repository from its own checkout with only its declared and pinned library dependencies and documented SDK/toolchain prerequisites.
 - Keep its Gradle build independent from every other application. Do not include another app as a Gradle project or import sibling app source/build outputs.
 - Use reusable audio processing, decoding, PCM, and synthesis APIs through linked libraries such as libinfinisound when suitable. Keep editor workflows, UI, and app-owned project state in InfiniWave.
-- Use Android SAF and granted content URIs for import and export. Infinifolder may improve file access when installed, but must remain optional.
+- Use the pinned libinfiniselect APIs for import selection, source resolution, URI grants, and export destinations. Do not invoke SAF pickers directly; libinfiniselect may use SAF internally as its fallback. Infinifolder remains optional.
 
 ## Project focus
 
