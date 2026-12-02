@@ -3,7 +3,7 @@
   "repositories": {
     "libinfiniselect": {
       "url": "https://github.com/infiniforge/libinfiniselect.git",
-      "commit": "bef55c7c650b472b6e275088de684f83a4b064e0"
+      "commit": "a6c8c72919a73c3cb5c13f6f70dae793a022a484"
     },
     "libinfinisound": {
       "url": "https://github.com/infiniforge/libinfinisound.git",
@@ -16,6 +16,10 @@
     "libinfinisynth": {
       "url": "https://github.com/infiniforge/libinfinisynth.git",
       "commit": "781ec8f5729d29a2c3d2c877673d9dfd32f32de7"
+    },
+    "libinfinicore": {
+      "url": "https://github.com/infiniforge/libinfinicore.git",
+      "commit": "0f98a0e9c94e9de0133e4e1ab53a1274b0fd33d8"
     }
   }
 }

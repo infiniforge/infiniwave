@@ -10,3 +10,6 @@
 [submodule "libraries/libinfinisynth"]
 	path = libraries/libinfinisynth
 	url = https://github.com/infiniforge/libinfinisynth.git
+[submodule "libraries/libinfinicore"]
+	path = libraries/libinfinicore
+	url = https://github.com/infiniforge/libinfinicore.git

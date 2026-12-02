@@ -10,3 +10,5 @@
 
 - [Editing guide](editing.md): isolated track editing, stereo splitting/inversion/mono mixing, selections, zoom, live mute/solo and effects.
 - [Validation](validation.md): automated coverage and outstanding handset checks.
+
+- [File selection and storage gateway](storage-gateway.md).

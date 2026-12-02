@@ -28,6 +28,7 @@ if [ -n "${TERMUX_VERSION:-}" ]; then
     fi
     set -- "-Pandroid.aapt2FromMavenOverride=$INFINIWAVE_AAPT2" "$@"
 fi
+python3 libraries/libinfiniselect/scripts/check-client-storage.py .
 ./gradlew :editor-core:test :libinfinisynth:synth-core:test assembleDebug testDebugUnitTest lintDebug -PportableOnly=true "$@"
 
 set -- build/outputs/apk/debug/*.apk
