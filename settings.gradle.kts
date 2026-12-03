@@ -23,3 +23,5 @@ includeBuild(dependencyRoot.resolve("libinfiniselect"))
 
 includeBuild(dependencyRoot.resolve("libinfinisynth"))
 include(":editor-core")
+
+includeBuild("libraries/libinfinibug")

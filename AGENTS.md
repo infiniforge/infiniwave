@@ -38,3 +38,7 @@ work; its direction is documented in docs/APPLICATION.md.
 - docs/storage.md — URI selection, grants, and save fallback.
 - docs/profiles.md — rendering profiles and versioned JSON.
 - docs/ECOSYSTEM.md — generated ecosystem inventory; do not edit locally.
+
+Use the pinned libinfinibug public API for debug buttons, screenshots, report notes
+and export; see docs/debug-actions.md and libraries/libinfinibug/docs/integration.md.
+Do not add separate debug sharing, pickers, capture or GitHub authorization code.

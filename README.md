@@ -69,3 +69,5 @@ emblem and outline, following InfiniFolder's established method.
 [Editing guide](docs/editing.md) · [Validation](docs/validation.md) ·
 [Application behavior](docs/APPLICATION.md) · [Architecture](docs/architecture.md) ·
 [Storage](docs/storage.md) · [JSON profiles](docs/profiles.md) · [Documentation](docs/README.md)
+
+Debug builds share [standard screenshot/log export actions](docs/debug-actions.md).

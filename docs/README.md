@@ -12,3 +12,5 @@
 - [Validation](validation.md): automated coverage and outstanding handset checks.
 
 - [File selection and storage gateway](storage-gateway.md).
+
+- [Shared debug actions](debug-actions.md): supplied button, long-press destination and report export.

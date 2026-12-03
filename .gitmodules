@@ -13,3 +13,6 @@
 [submodule "libraries/libinfinicore"]
 	path = libraries/libinfinicore
 	url = https://github.com/infiniforge/libinfinicore.git
+[submodule "libraries/libinfinibug"]
+	path = libraries/libinfinibug
+	url = https://github.com/infiniforge/libinfinibug.git
