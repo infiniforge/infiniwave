@@ -73,7 +73,8 @@ ordinary editable waveforms; sample bank/preset editing is not implemented.
 libinfinisynth owns generation and chip cores; libinfinisound decodes portable
 WAV/MP3/AAC/FLAC-family inputs as supported by its registry. Export is PCM16 WAV,
 not a claim of matching every import format. libinfiniselect owns file selection,
-source resolution and saves, using optional InfiniFolder or Android SAF.
+source resolution and saves. It prefers installed Folder and owns the SAF
+fallback only when Folder is absent; applications do not launch SAF directly.
 
 Recording, plugin effects, automation/sequencing, full SoundFont preset/modulator
 playback and complete Audacity feature parity remain planned. No microphone access

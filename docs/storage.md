@@ -1,8 +1,8 @@
 # Storage and handoff
 
 Import, project open, profile JSON load and every export use libinfiniselect.
-InfiniFolder provides its picker/source resolver when available; Android SAF is
-the fallback. The app asks for audio/SF2/project extensions or profile JSON through
+InfiniFolder is preferred when installed; only libinfiniselect launches Android
+SAF when Folder is absent. Installed-Folder errors remain visible with retry/cancel. The app asks for audio/SF2/project extensions or profile JSON through
 OpenRequest, reads SelectionResult, persists only provider-granted permissions,
 and resolves selected sources through requireSelectedSource. Content URI identities
 remain opaque; provider IDs are never interpreted as filesystem paths.
